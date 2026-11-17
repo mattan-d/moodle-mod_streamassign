@@ -102,10 +102,11 @@ if ($ADMIN->fulltree) {
         ));
     }
 
+    // lang_string, not get_string(): admin search calls visiblename->out() while rendering file type settings.
     $settings->add(new admin_setting_filetypes(
         'mod_streamassign/filetypes',
-        get_string('allowedfiletypes', 'streamassign'),
-        get_string('configfiletypes', 'streamassign'),
+        new lang_string('allowedfiletypes', 'streamassign'),
+        new lang_string('configfiletypes', 'streamassign'),
         streamassign_get_default_filetypes(),
         ['onlytypes' => streamassign_get_selectable_filetypes(), 'allowall' => false]
     ));
