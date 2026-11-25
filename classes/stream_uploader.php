@@ -165,10 +165,15 @@ class stream_uploader {
 
         $mimetype = self::get_mimetype_for_filename($filename);
 
+        global $CFG;
+        // Stream allowlist requires hostname; empty hostname is blocked when list is set.
+        $hostname = rtrim((string) ($CFG->wwwroot ?? ''), '/');
+
         $postdata = [
             'file' => new \CURLFile($filepath, $mimetype, $filename),
             'email' => $user->email,
             'metadata' => json_encode($metadata),
+            'hostname' => $hostname,
         ];
         if ($title !== null && $title !== '') {
             $postdata['title'] = $title;
